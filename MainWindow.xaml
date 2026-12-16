@@ -1,0 +1,92 @@
+﻿<Window x:Class="BookStoreApp.Views.MainWindow" 
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+         Title="Книжный 
+магазин" Height="600" Width="950" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem 
+Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О 
+программе" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="UserInfoText"/>
+            </StatusBarItem>
+        </StatusBar>
+        <TabControl Margin="5">
+            <TabItem Header="Книги">
+                <DockPanel>
+                    <StackPanel 
+DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+                        <TextBlock 
+Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox 
+x:Name="SearchBox" Width="220" Height="26" VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                        <Button 
+Content="Найти" Width="80" Margin="0,0,5,0" Click="Search_Click"/>
+                        <Button 
+
+ 
+Content="Сброс" Width="80" Margin="0,0,15,0" Click="ResetSearch_Click"/>
+                        <Button 
+Content="Добавить" Width="100" Margin="0,0,5,0" Click="AddBook_Click"/>
+                        <Button 
+Content="Редактировать" Width="110" Margin="0,0,5,0" Click="EditBook_Click"/>
+                        <Button 
+Content="Удалить" Width="90" Click="DeleteBook_Click"/>
+                    </StackPanel>
+                    <DataGrid 
+x:Name="BooksGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="5" AlternatingRowBackground="LightGray"/>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Клиенты">
+                <DockPanel>
+                    <StackPanel 
+DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+                        <Button 
+Content="Добавить" Width="100" Margin="0,0,5,0" Click="AddClient_Click"/>
+                        <Button 
+Content="Обновить" Width="100" Click="RefreshClients_Click"/>
+                    </StackPanel>
+                    <DataGrid 
+x:Name="ClientsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="5" AlternatingRowBackground="LightGray"/>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Заказы">
+                <DockPanel>
+                    <StackPanel 
+DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+                        <Button Content="Оформить 
+заказ" Width="130" Margin="0,0,5,0" Click="NewOrder_Click"/>
+                        <Button 
+Content="Обновить" Width="100" Click="RefreshOrders_Click"/>
+                    </StackPanel>
+                    <DataGrid 
+x:Name="OrdersGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="5" AlternatingRowBackground="LightGray"/>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Отчёты">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Отчёт по остаткам и 
+продажам" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Button Content="Показать 
+отчёт" Width="160" HorizontalAlignment="Left" Click="ShowReport_Click" Margin="0
+,0,0,10"/>
+                    <TextBlock 
+x:Name="ReportText" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <DataGrid 
+x:Name="ReportGrid" AutoGenerateColumns="True" IsReadOnly="True" Height="350" AlternatingRowBackground="LightGray"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        
+
+
+    </DockPanel>
+</Window>
